@@ -1,1 +1,2 @@
 ## Efficient Graph-Based Image Segmentation
+This paper seems to be rather unique since I did not find a huge amount of papers describing similar methods. But the paper is referenced a lot by other papers, so the method seems to be at least somewhat useful. I doubt that it will give the best results though, the focus seems to be more on efficiency. It would be rather easy to incorporate depth information in this approach.
