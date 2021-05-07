@@ -1,1 +1,1 @@
-Welcome to the ImageSegmentation wiki!
+# Efficient Graph-Based Image Segmentation
