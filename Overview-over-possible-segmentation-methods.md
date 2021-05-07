@@ -1,3 +1,6 @@
+## Normalized Cut
+Baseline Paper: [Normalized Cuts and Image Segmentation](https://ieeexplore.ieee.org/document/868688)
+
 ## Efficient Graph-Based Image Segmentation
 Baseline Paper: [Efficient Graph-Based Image Segmentation](https://link.springer.com/article/10.1023/B:VISI.0000022288.19776.77)
 
