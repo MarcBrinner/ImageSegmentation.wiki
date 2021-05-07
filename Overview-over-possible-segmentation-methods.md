@@ -23,3 +23,11 @@ Baseline Paper: [Efficient Graph-Based Image Segmentation](https://link.springer
 
 
 This paper seems to be rather unique since I did not find a huge amount of papers describing similar methods. But the paper is referenced a lot by other papers, so the method seems to be at least somewhat useful. I doubt that it will give the best results though, the focus seems to be more on efficiency. It would be rather easy to incorporate depth information in this approach.
+
+## Neural Networks
+In this section I will just list papers that use neural network structures that are well suited for segmentation. Some of them rely on a given set of semantic classes, since the prediction is usually a feature map giving class probabilities to each position.
+
+1. [Mask R-CNN](https://arxiv.org/abs/1703.06870): Does not need semantic labels. Proposes object positions in the same way as [R-CNN](https://arxiv.org/abs/1311.2524) and instead of just classifying the object, it outputs a segmentation mask as well. The mask is created by applying a fully convolutional network to the proposed region. To avoid competition between object classes, this approach outputs one mask per semantic class. It is possible to output a single mask independent of the semantic class though, but this will probably decrease the performance.
+2. [Fully Convolutional Networks for Semantic Segmentation](https://arxiv.org/abs/1411.4038): Uses fully convolutional neural networks for semantic segmentation. Needs semantic classes.
+3. [Deep Lab](https://arxiv.org/abs/1412.7062): Basically an extension of the previous approach, but it uses dilated convolutions to increase the resolution of the output feature map. Additionally, it uses a CRF to refine the segmentation and make it better applicable to the higher resolution image.
+4. [Instance-sensitive Fully Convolutional Networks](https://arxiv.org/abs/1603.08678): This paper proposes a method to do instance segmentation with a fully convolutional neural network. The main advantage is, that we do not need semantic classes for training, but only instance-aware segmentation masks.
