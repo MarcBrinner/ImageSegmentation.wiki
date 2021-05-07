@@ -7,6 +7,7 @@ This approach seems to be very popular since there are many papers trying to ext
 ### Extensions to this approach:
 
 1. [Multiclass Spectral Clustering](https://ieeexplore.ieee.org/document/1238361): In normalized cuts, we use a continuous relaxation of our discrete optimization objective. We then discretize our continuous solution which might lead to suboptimal results. Here, the authors recognize that we do not have a single continuous solution, but a solution space. They then use this space to find a better solution for our discrete optimization objective.
+2. [Learning Segmentation by Random Walks](https://papers.nips.cc/paper/2000/hash/069654d5ce089c13f642d19f09a3d1c0-Abstract.html): Relates our optimization objective to random walks. Displays a way to use a dataset of images to learn the similarity measure, in previous approaches the similarity measure had to be determined by hand.
 
 ## Efficient Graph-Based Image Segmentation
 Baseline Paper: [Efficient Graph-Based Image Segmentation](https://link.springer.com/article/10.1023/B:VISI.0000022288.19776.77)
