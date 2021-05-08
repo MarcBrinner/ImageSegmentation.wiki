@@ -24,6 +24,10 @@ Baseline Paper: [Efficient Graph-Based Image Segmentation](https://link.springer
 
 This paper seems to be rather unique since I did not find a huge amount of papers describing similar methods. But the paper is referenced a lot by other papers, so the method seems to be at least somewhat useful. I doubt that it will give the best results though, the focus seems to be more on efficiency. It would be rather easy to incorporate depth information in this approach.
 
+## Conditional Random Fields
+Base approach: Define a CRF with potentials describing the probability that two pixels have the same label. The most likely solution to the CRF is then the segmentation. The standard approach only defines pairwise potentials in a 4-connected way, for example in [TextonBoost for Image Understanding:
+Multi-Class Object Recognition and Segmentation by Jointly Modeling Texture, Layout, and Context](https://link.springer.com/article/10.1007/s11263-007-0109-1). This specific paper uses textons, which are prototype vectors found by clustering pixel feature vectors based on gaussian filters. The textons, in combination with other features, can be used to define unary potentials that represent class probabilities for each pixel. So this approach is used for semantic segmentation and requires a training set and a limited number of semantic classes.
+
 ## Neural Networks
 In this section I will just list papers that use neural network structures that are well suited for segmentation. Some of them rely on a given set of semantic classes, since the prediction is usually a feature map giving class probabilities to each position.
 
