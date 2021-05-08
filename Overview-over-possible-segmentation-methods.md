@@ -32,6 +32,11 @@ Multi-Class Object Recognition and Segmentation by Jointly Modeling Texture, Lay
 
 1. [Robust Higher Order Potentials for Enforcing Label Consistency](https://www.researchgate.net/publication/226923261_Robust_Higher_Order_Potentials_for_Enforcing_Label_Consistency): Allows for higher order potentials, which are based on superpixels. We first find superpixels, and then define potentials over all pixels in each superpixel that, in a soft manner, enforces pixels in each superpixels to have the same label.
 
+### Mean Shift Algorithm
+Base approach: [Mean Shift: A Robust Approach Toward Feature Space Analysis](https://ieeexplore.ieee.org/document/1000236)
+
+This algorithm can be used for segmentation as well, even though it seems to be not the best performing one. Contrary to the usage in the original paper, it seems to be mainly used to create superpixels, like in [Superpixels: An Evaluation of the State-of-the-Art](https://arxiv.org/abs/1612.01601). Mean Shift works by assigning each pixel to a density mode in a feature space. The number of clusters is determined by the number of modes in this feature space for the specific image. The fact that the paper is mainly used to create superpixels indicates that there are probably more modes than usually wanted for a normal segmentation, thus this approach might not be the best choice.
+
 ## Neural Networks
 In this section I will just list papers that use neural network structures that are well suited for segmentation. Some of them rely on a given set of semantic classes, since the prediction is usually a feature map giving class probabilities to each position.
 
