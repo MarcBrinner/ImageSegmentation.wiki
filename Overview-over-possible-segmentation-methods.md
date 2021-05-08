@@ -28,6 +28,10 @@ This paper seems to be rather unique since I did not find a huge amount of paper
 Base approach: Define a CRF with potentials describing the probability that two pixels have the same label. The most likely solution to the CRF is then the segmentation. The standard approach only defines pairwise potentials in a 4-connected way, for example in [TextonBoost for Image Understanding:
 Multi-Class Object Recognition and Segmentation by Jointly Modeling Texture, Layout, and Context](https://link.springer.com/article/10.1007/s11263-007-0109-1). This specific paper uses textons, which are prototype vectors found by clustering pixel feature vectors based on gaussian filters. The textons, in combination with other features, can be used to define unary potentials that represent class probabilities for each pixel. So this approach is used for semantic segmentation and requires a training set and a limited number of semantic classes.
 
+### Extensions to this approach:
+
+1. [Robust Higher Order Potentials for Enforcing Label Consistency](https://www.researchgate.net/publication/226923261_Robust_Higher_Order_Potentials_for_Enforcing_Label_Consistency): Allows for higher order potentials, which are based on superpixels. We first find superpixels, and then define potentials over all pixels in each superpixel that, in a soft manner, enforces pixels in each superpixels to have the same label.
+
 ## Neural Networks
 In this section I will just list papers that use neural network structures that are well suited for segmentation. Some of them rely on a given set of semantic classes, since the prediction is usually a feature map giving class probabilities to each position.
 
