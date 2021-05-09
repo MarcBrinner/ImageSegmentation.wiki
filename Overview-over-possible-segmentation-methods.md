@@ -22,6 +22,7 @@ It would be easy to incorporate depth information in this approach.
 ### Extensions to this approach:
 
 1. [Multiscale Combinatorial Grouping for Image Segmentation and Object Proposal Generation](https://arxiv.org/abs/1503.00848): This paper proposes to process the image at multiple scales and to combine the multiscale information to get better results.
+2. [Perceptual Organization and Recognition of Indoor Scenes from RGB-D Images](https://ieeexplore.ieee.org/document/6618923): Extends the approach to RGB-D data.
 
 ## Efficient Graph-Based Image Segmentation
 Baseline Paper: [Efficient Graph-Based Image Segmentation](https://link.springer.com/article/10.1023/B:VISI.0000022288.19776.77)
@@ -69,3 +70,4 @@ In this section I will just list papers that use neural network structures that 
 ## RGB-D Related Papers
 
 1. [Indoor Segmentation and Support Inference from RGBD Images](https://link.springer.com/chapter/10.1007/978-3-642-33715-4_54): As the name suggests: Aims to segment indoor scenes and wants to determine support relationships between objects. Uses concepts like calculation of normal vectors for each point in the image as well as a way to determine principal directions in the image, which are the three directions for normal vectors that correspond to the floor and the two walls that are usually present in indoor scenes. This lets us rotate all normal vectors to align the gravity vector with the y-axis and thus to determine support relations based on the gravity direction. This paper additionally presents a way to find planes in the image by random sampling.
+2. [Perceptual Organization and Recognition of Indoor Scenes from RGB-D Images](https://ieeexplore.ieee.org/document/6618923): This paper wants to find the gravity vector at first and uses a k-means-style approach to find it. This paper then does segmentation by using the gPb detector from the paper [Contour Detection and Hierarchical Image Segmentation](https://ieeexplore.ieee.org/document/5557884).
