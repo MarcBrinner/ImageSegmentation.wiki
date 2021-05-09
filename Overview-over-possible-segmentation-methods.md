@@ -35,6 +35,7 @@ Multi-Class Object Recognition and Segmentation by Jointly Modeling Texture, Lay
 ### Extensions to this approach:
 
 1. [Robust Higher Order Potentials for Enforcing Label Consistency](https://www.researchgate.net/publication/226923261_Robust_Higher_Order_Potentials_for_Enforcing_Label_Consistency): Allows for higher order potentials, which are based on superpixels. We first find superpixels, and then define potentials over all pixels in each superpixel that, in a soft manner, enforces pixels in each superpixels to have the same label.
+2. [Conditional Random Fields as Recurrent Neural Networks](https://arxiv.org/abs/1502.03240): Describes how to formulate CRF inference as a neural network. This only works for neural networks with pairwise Gaussian edge potentials, but these are often the most useful ones anyways. The idea is, to formulate a single update step of the mean field update as layers in a neural network, doing these updates several times then leads to the recurrent structure. Several approaches use CRFs to refine the boundaries of segmentations given by CNNs, so incorporating the update into the neural network is very helpful, especially because it allows to train them end-to-end.
 
 ## Mean Shift Algorithm
 Base approach: [Mean Shift: A Robust Approach Toward Feature Space Analysis](https://ieeexplore.ieee.org/document/1000236)
