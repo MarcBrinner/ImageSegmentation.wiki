@@ -1,3 +1,5 @@
+This is a short overview over the main approaches that can be used to segment images. I mentioned all of the papers I read that I found to be at least somewhat applicable to the given problem, but I did not finish reading all papers that I wanted to read yet. I mainly focused on general segmentation algorithms and wanted to read more RGB-D specific papers after reading about all of the foundations needed. Thus, this overview mainly contains general segmentation algorithms without a specific focus on RGB-D data.
+
 # Normalized Cut
 Baseline Paper: [Normalized Cuts and Image Segmentation](https://ieeexplore.ieee.org/document/868688)
 
