@@ -1,4 +1,4 @@
-## Normalized Cut
+# Normalized Cut
 Baseline Paper: [Normalized Cuts and Image Segmentation](https://ieeexplore.ieee.org/document/868688)
 
 
