@@ -56,6 +56,8 @@ Base approach: [Mean Shift: A Robust Approach Toward Feature Space Analysis](htt
 
 This algorithm can be used for segmentation as well, even though it seems to be not the best performing one. Contrary to the usage in the original paper, it seems to be mainly used to create superpixels, like in [Superpixels: An Evaluation of the State-of-the-Art](https://arxiv.org/abs/1612.01601). Mean Shift works by assigning each pixel to a density mode in a feature space. The number of clusters is determined by the number of modes in this feature space for the specific image. The fact that the paper is mainly used to create superpixels indicates that there are probably more modes than usually wanted for a normal segmentation, thus this approach might not be the best choice.
 
+I guess that theoretically every clustering algorithm can be used in the feature space to cluster the points and thus segment the image, so this approach is not limited to using the mean shift algorithm. This algorithm has the advantage that it does not impose any shape constraints on the clusters (compared to a GMM for example) and thus it might be one of the better clustering algorithms to use in this framework.
+
 
 # Neural Networks
 In this section I will just list papers that use neural network structures that are well suited for segmentation. Some of them rely on a given set of semantic classes, since the prediction is usually a feature map giving class probabilities to each position.
