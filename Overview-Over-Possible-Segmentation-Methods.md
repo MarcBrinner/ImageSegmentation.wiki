@@ -13,16 +13,6 @@ This approach seems to be very popular since there are many papers trying to ext
 3. [Learning Spectral Clustering](https://www.researchgate.net/publication/2869037_Learning_Spectral_Clustering): Defines a different optimization objective for finding solutions to the normalized cuts problem. This allows to find the derivative with respect to the similarity matrix, which can then be used to learn good similarity measures.
 4. [Multiscale Combinatorial Grouping for Image Segmentation and Object Proposal Generation](https://arxiv.org/abs/1503.00848): This paper presents a method that uses downsampling of the similarity matrix to speed up the eigenvector computations while maintaining fairly good results.
 
-
-# Contour Detection and Hierarchical Image Segmentation
-Baseline Paper: [Contour Detection and Hierarchical Image Segmentation](https://ieeexplore.ieee.org/document/5557884)
-
-
-This paper is basically an extension to Normalized Cuts, but the approach is different enough to be considered its own class. It proposes an edge detector (called gPb detector) based on a set of similarity measures that can be combined using learned weights. The main contribution is the usage of global information in edge detection: Similar to Normalized Cuts, we find similarities that incorporate global information by determining eigenvectors of our similarity matrix. But: Instead of using them to directly segment the image (which often splits up regions with smooth color/brightness transitions) we use Gaussian derivatives on the proposed segmentation information from the eigenvector to get an additional, globalized, similarity measure that can help to find edges.
-The paper proposes a method based on the watershed transform to use the edges found to create a segmented image.
-It would be easy to incorporate depth information in this approach.
-
-
 # Segmentation Trees
 This section covers papers that start with an oversegmentation (either by using superpixels or by starting with the individual pixels as initial clusters). These clusters are merged iteratively until some criterion is reached that suggests that we arrived at the optimal segmentation. There are some papers that are listed in the other categories that use this approach as well, the papers listed here are papers which have the main focus on this procedure.
 
