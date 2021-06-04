@@ -22,17 +22,16 @@ This paper is basically an extension to Normalized Cuts, but the approach is dif
 The paper proposes a method based on the watershed transform to use the edges found to create a segmented image.
 It would be easy to incorporate depth information in this approach.
 
-### Extensions to this approach:
-
-1. [Multiscale Combinatorial Grouping for Image Segmentation and Object Proposal Generation](https://arxiv.org/abs/1503.00848): This paper proposes to process the image at multiple scales and to combine the multiscale information to get better results.
-2. [Perceptual Organization and Recognition of Indoor Scenes from RGB-D Images](https://ieeexplore.ieee.org/document/6618923): Extends the approach to RGB-D data.
-3. [Discriminatively Trained Sparse Code Gradients for Contour Detectio](https://papers.nips.cc/paper/2012/hash/16a5cdae362b8d27a1d8f8c7b78b4330-Abstract.html): Another extension of the gPb detector to RGB-D data.
-
 
 # Segmentation Trees
 This section covers papers that start with an oversegmentation (either by using superpixels or by starting with the individual pixels as initial clusters). These clusters are merged iteratively until some criterion is reached that suggests that we arrived at the optimal segmentation. There are some papers that are listed in the other categories that use this approach as well, the papers listed here are papers which have the main focus on this procedure.
 
 1. [Efficient Graph-Based Image Segmentation](https://link.springer.com/article/10.1023/B:VISI.0000022288.19776.77): This paper is quite poular, being referenced a lot by other papers, so the method seems to be at least somewhat useful. It starts with all pixels as initial clusters and merges them based on a similarity measure. This similarity measure is computed by taking two things into account: The current difference in pixel intensities within each of the two clusters that we maybe want to merge, as well as the minimum distance in pixel intensities on the boundary between them. The algorithm stops merging when a certain threshold of similarities between two clusters is reached. I doubt that it will give the best results though, the focus seems to be more on efficiency. It would be rather easy to incorporate depth information in this approach.
+2. [Contour Detection and Hierarchical Image Segmentation](https://ieeexplore.ieee.org/document/5557884): This paper proposes an edge detector that uses many local edge cues in combination with global features extracted using an approach similar to normalized cuts. It proposes an edge detector (called gPb detector) based on a set of similarity measures that can be combined using learned weights. The main contribution is the usage of global information in edge detection: Similar to Normalized Cuts, we find similarities that incorporate global information by determining eigenvectors of our similarity matrix. But: Instead of using them to directly segment the image (which often splits up regions with smooth color/brightness transitions) we use Gaussian derivatives on the proposed segmentation information from the eigenvector to get an additional, globalized, similarity measure that can help to find edges.
+The paper then proposes a method to get a good segmentation based on the edges we just found. The basis for this approach is the watershed transform: We use it on the edge image to find an initial oversegmentation that is created on the basis of the edges we found using the gPb detector. Each of the edges has a corresponding edge strength, such that we can build a segmentation tree and create a good segmentation by merging neighboring clusters that are not separated by strong-enough edges. This approach is very popular and there are many papers based on it:
+* [Multiscale Combinatorial Grouping for Image Segmentation and Object Proposal Generation](https://arxiv.org/abs/1503.00848): This paper proposes to process the image at multiple scales and to combine the multiscale information to get better results.
+* [Perceptual Organization and Recognition of Indoor Scenes from RGB-D Images](https://ieeexplore.ieee.org/document/6618923): Extends the approach to RGB-D data.
+* [Discriminatively Trained Sparse Code Gradients for Contour Detectio](https://papers.nips.cc/paper/2012/hash/16a5cdae362b8d27a1d8f8c7b78b4330-Abstract.html): Another extension of the gPb detector to RGB-D data.
 
 
 # Conditional Random Fields
