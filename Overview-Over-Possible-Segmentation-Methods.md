@@ -29,11 +29,10 @@ It would be easy to incorporate depth information in this approach.
 3. [Discriminatively Trained Sparse Code Gradients for Contour Detectio](https://papers.nips.cc/paper/2012/hash/16a5cdae362b8d27a1d8f8c7b78b4330-Abstract.html): Another extension of the gPb detector to RGB-D data.
 
 
-# Efficient Graph-Based Image Segmentation
-Baseline Paper: [Efficient Graph-Based Image Segmentation](https://link.springer.com/article/10.1023/B:VISI.0000022288.19776.77)
+# Segmentation Trees
+This section covers papers that start with an oversegmentation (either by using superpixels or by starting with the individual pixels as initial clusters). These clusters are merged iteratively until some criterion is reached that suggests that we arrived at the optimal segmentation. There are some papers that are listed in the other categories that use this approach as well, the papers listed here are papers which have the main focus on this procedure.
 
-
-This paper seems to be rather unique since I did not find a huge amount of papers describing similar methods. But the paper is referenced a lot by other papers, so the method seems to be at least somewhat useful. I doubt that it will give the best results though, the focus seems to be more on efficiency. It would be rather easy to incorporate depth information in this approach.
+1. [Efficient Graph-Based Image Segmentation](https://link.springer.com/article/10.1023/B:VISI.0000022288.19776.77): This paper is quite poular, being referenced a lot by other papers, so the method seems to be at least somewhat useful. It starts with all pixels as initial clusters and merges them based on a similarity measure. I doubt that it will give the best results though, the focus seems to be more on efficiency. It would be rather easy to incorporate depth information in this approach.
 
 
 # Conditional Random Fields
