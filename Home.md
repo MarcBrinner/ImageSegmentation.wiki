@@ -1,1 +1,1 @@
-## [Overview of Possible Segmentation Methods](https://github.com/MarcBrinner/ImageSegmentation/wiki/Overview-over-possible-segmentation-methods)
+## [Overview of Possible Segmentation Methods](https://github.com/MarcBrinner/ImageSegmentation/wiki/Overview-of-Possible-Segmentation-Methods)
